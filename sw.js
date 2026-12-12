@@ -1,6 +1,6 @@
 // Caja Goomi: guarda la app en el teléfono para que abra aunque no haya internet.
 // Las ventas NO pasan por aquí: van directo a la hoja (o a la cola si no hay señal).
-const V = 'goomi-caja-v2';
+const V = 'goomi-caja-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png', 'caja.mp3', 'outfit-latin.woff2',
   './logo.png', './mascota.png', './vinagre.webp', './colageno.webp', './biotina.webp', './magnesio.webp', './probioticos.webp',
   './manzanilla.webp', './shot-colageno.webp', './matizante-beige.webp', './matizante-cenizo.webp', './biotina-softgel.webp'];
