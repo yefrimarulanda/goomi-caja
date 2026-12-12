@@ -783,6 +783,7 @@ function newId(){
 }
 
 $('#confirmBtn').addEventListener('click', () => {
+  if (!bag.size){ hide(); return; }
   const creado = new Date();
   const items = [...bag.entries()].map(([id,q]) => { const p = prod(id)||{nombre:id,corto:id}; return {id, nombre:p.nombre, corto:p.corto||p.nombre, cantidad:q}; });
   const venta = {
@@ -892,7 +893,7 @@ async function flush(){
       } else if (res && res.error === 'pin'){ pinMal = true; break; }
       else if (res && !RETRY.has(res.error)){
         // error que no se arregla reintentando: se aparta para no bloquear las demás ventas
-        quitar(); const rz = LS.get('rechazados', []); rz.push({o, error:res.error, cuando:new Date().toISOString()}); LS.set('rechazados', rz);
+        quitar(); if (o.accion === 'venta') removeLocal(o.venta.id); const rz = LS.get('rechazados', []); rz.push({o, error:res.error, cuando:new Date().toISOString()}); LS.set('rechazados', rz);
         rechN++;
       }
       else { fail = true; break; }
